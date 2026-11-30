@@ -180,7 +180,7 @@ export const recommendation = {
 }
 
 export const posts = [
-  { slug: 'building-lastcall', title: 'Building Lastcall: Catching Scheduled Posts Before They Go Stale', date: 'Nov 2026' },
+  { slug: 'building-lastcall', title: 'Lastcall: Pausing Scheduled Posts When Their Link Goes Out of Date', date: 'Nov 2026' },
   { slug: 'when-a-self-parking-car-cannot-trust-its-imagination', title: 'Teaching a Car to Park by Imagining the Future, and Learning When Not to Trust It', date: 'Aug 2026' },
   { slug: 'activity-recognition-pipeline', title: 'Rebuilding WISDM HAR after a leaky 0.89', date: 'Aug 2026' },
   { slug: 'building-a-cloud-native-ai-platform', title: 'Building a Cloud Native AI Platform Under $15 a Month', date: 'Aug 2026' },

@@ -622,7 +622,7 @@ export const translations = {
       items: [
         {
           slug: 'building-lastcall',
-          title: 'Building Lastcall: Catching Scheduled Posts Before They Go Stale',
+          title: 'Lastcall: Pausing Scheduled Posts When Their Link Goes Out of Date',
           date: 'November 2026',
           summary: "A Buffer engineer's Pokémon cards kept selling before their posts went out. How I built an app that checks the links in scheduled posts, holds the stale ones, and only acts when it can show why.",
           tags: ['TypeScript', 'Hono', 'SQLite', 'Buffer API'],

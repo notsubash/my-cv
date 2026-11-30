@@ -134,7 +134,7 @@ export function getPageTitles(): Record<string, string> {
     '/blog/activity-recognition-pipeline': 'Rebuilding WISDM HAR after a leaky 0.89',
     '/blog/building-an-idea-workbench': 'Building Gavel: Turning AI Opinions Into Experiments',
     '/blog/building-a-cloud-native-ai-platform': 'Building a Cloud Native AI Platform Under $15 a Month',
-    '/blog/building-lastcall': 'Building Lastcall: Catching Scheduled Posts Before They Go Stale',
+    '/blog/building-lastcall': 'Lastcall: Pausing Scheduled Posts When Their Link Goes Out of Date',
   }
   for (const article of articleRegistry) {
     titles[`/${article.slugs.en}`] = article.titles.en

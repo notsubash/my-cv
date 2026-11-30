@@ -24,8 +24,11 @@ export function useReadingTime() {
 
   useEffect(() => {
     if (!articleRef.current || !readingTimeRef.current) return
+    // Words inside staged product scenes (.ss-stage) are pictures of an app, not reading
+    const scenes = [...articleRef.current.querySelectorAll<HTMLElement>('.ss-stage')]
+    const sceneWords = scenes.reduce((n, el) => n + (el.innerText || '').split(/\s+/).filter(Boolean).length, 0)
     const text = articleRef.current.innerText || ''
-    const words = text.split(/\s+/).filter(Boolean).length
+    const words = text.split(/\s+/).filter(Boolean).length - sceneWords
     const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE))
     readingTimeRef.current.textContent = `${minutes} min read`
   }, [])

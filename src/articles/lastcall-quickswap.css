@@ -1,0 +1,134 @@
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('/fonts/sofia-sans.woff2') format('woff2');
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+/* Lastcall's light look mapped onto the kit's tokens (Lastcall src/web/css/base.ts) */
+.lq .ss-stage {
+  --ss-font: 'Sofia Sans', system-ui, sans-serif;
+  --ss-accent: #d6006b;
+  --ss-accent-text: #b8005c;
+  --ss-accent-soft: #ffe8f3;
+  --ss-success: #15803d;
+  --ss-success-text: #15803d;
+  --ss-success-soft: #e8f7ee;
+  --lq-held: #c80062;
+  --lq-held-bg: #ffe8f3;
+  --lq-fresh: #15803d;
+  --lq-fresh-bg: #e8f7ee;
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+/* Pinned top and sides, off the bottom: the timeline continues below */
+.lq .lq-win {
+  position: absolute;
+  top: 28px;
+  left: 48px;
+  width: 624px;
+  height: 420px;
+}
+
+.lq .lq-body {
+  height: 100%;
+  padding: 20px 24px;
+  background: var(--ss-surface);
+}
+
+.lq .lq-post,
+.lq .lq-next {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: start;
+}
+
+.lq .lq-clock {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--ss-text-strong);
+  font-variant-numeric: tabular-nums;
+  text-decoration: line-through;
+  text-decoration-color: var(--lq-held);
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color 0.35s ease;
+}
+
+.lq .lq-post[data-restored] .lq-clock { text-decoration-color: transparent; }
+.lq .lq-clock--quiet { color: var(--ss-text-faint); text-decoration: none; }
+
+.lq .lq-day { display: block; margin-top: 4px; font-size: 12px; color: var(--ss-text); }
+
+.lq .lq-main { display: grid; gap: 4px; min-width: 0; }
+.lq .lq-words { font-size: 15px; line-height: 1.35; color: var(--ss-text-strong); }
+.lq .lq-link { font-size: 13px; color: var(--ss-text); text-decoration: underline; text-decoration-color: var(--ss-line); text-underline-offset: 3px; }
+.lq .lq-channel { font-size: 12px; color: var(--ss-text-faint); }
+
+.lq .lq-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.lq .lq-chip--held { color: var(--lq-held); background: var(--lq-held-bg); }
+.lq .lq-chip--fresh { color: var(--lq-fresh); background: var(--lq-fresh-bg); }
+
+/* The swap box sits under the post, in its text column */
+.lq .lq-swap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: end;
+  margin: 16px 0 0 80px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--ss-raised);
+}
+
+.lq .lq-go { min-width: 150px; }
+.lq .lq-go-cell { display: grid; grid-template-areas: 'stack'; place-items: center; }
+.lq .lq-go-layer {
+  grid-area: stack; display: inline-flex; align-items: center; gap: 8px;
+  opacity: 0; filter: blur(2px); transition: opacity 0.25s ease, filter 0.25s ease;
+}
+.lq .lq-go-layer[data-on] { opacity: 1; filter: none; transition-delay: 0.08s; }
+.lq .lq-go .ss-check__ring { stroke: rgb(255 255 255 / 0.45); }
+.lq .lq-go .ss-check__arc { stroke: #fff; }
+.lq .lq-go .ss-check__fill { fill: #fff; }
+.lq .lq-go .ss-check__tick { stroke: var(--ss-accent); }
+
+.lq .lq-lane { grid-column: 1 / -1; height: 18px; margin-top: 8px; }
+.lq .lq-msg { font-size: 12px; color: var(--ss-text); }
+.lq .lq-msg--fresh { color: var(--lq-fresh); font-weight: 600; }
+
+.lq .lq-next {
+  grid-template-columns: 64px minmax(0, 1fr);
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ss-line-faint);
+}
+.lq .lq-next .lq-main { gap: 9px; padding-top: 4px; }
+
+/* Phone column: the window bleeds off the right and bottom only, well past the edge, so the visible app is wider
+   than tall. The content keeps to the visible part; the status moves under the words and the swap box takes the
+   column, its label on the time column's edge. */
+.lq .ss-stage[data-layout='compact'] .lq-win { top: 16px; left: 16px; width: 430px; height: 400px; }
+.lq .ss-stage[data-layout='compact'] .lq-body { padding: 14px 16px; }
+.lq .ss-stage[data-layout='compact'] .lq-body > * { width: 294px; }
+.lq .ss-stage[data-layout='compact'] .lq-post { grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; }
+.lq .ss-stage[data-layout='compact'] .lq-status { grid-column: 2; justify-self: start; margin-top: 6px; }
+.lq .ss-stage[data-layout='compact'] .lq-clock { font-size: 17px; }
+.lq .ss-stage[data-layout='compact'] :is(.lq-day, .lq-channel) { display: none; }
+.lq .ss-stage[data-layout='compact'] .lq-words { font-size: 14px; }
+.lq .ss-stage[data-layout='compact'] .lq-swap { margin: 12px 0 0; padding: 12px; width: 294px; grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+.lq .ss-stage[data-layout='compact'] .lq-go { width: 100%; }
+.lq .ss-stage[data-layout='compact'] .lq-lane { margin-top: 0; }
+.lq .ss-stage[data-layout='compact'] .lq-next { grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; margin-top: 14px; }

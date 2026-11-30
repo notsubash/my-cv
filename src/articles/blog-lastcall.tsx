@@ -1,12 +1,18 @@
-import { type ReactNode } from 'react'
+import { useState, type ComponentType, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Calendar, Tag } from 'lucide-react'
+import { ArrowLeft, Calendar, RotateCcw, Tag } from 'lucide-react'
 import BlogNav from './BlogNav'
 import BlogToc from './BlogToc'
-import { BufferSequence, BuildTimeline, GapWeek, HarnessGrid, Screenshot } from './lastcall-visuals'
+import { Screenshot } from './lastcall-visuals'
+import { HarnessScene } from './lastcall-harness'
+import { BuildScene, ProofScene, WeekScene } from './lastcall-scenes2'
+import { BufferScene, ClueScene, LookTwiceScene } from './lastcall-mechanisms'
+import { QuickSwapDemo } from './lastcall-quickswap'
+import { SellOutDemo } from './lastcall-sellout'
+import { BannerDemo, EvidenceDemo, HeldEmailDemo, HushDemo, TeamAlertDemo } from './lastcall-scenes'
 import { useBlogSeo, useReadingTime } from './useBlogSeo'
 
-const TITLE = 'Building Lastcall: Catching Scheduled Posts Before They Go Stale'
+const TITLE = 'Lastcall: Pausing Scheduled Posts When Their Link Goes Out of Date'
 const DESCRIPTION =
   "Joe Birch's Pokémon cards kept selling before their Buffer posts went out. How I built Lastcall in 17 days on the Buffer API to catch stale links in scheduled posts, and why it only acts when it can show proof."
 const YOUTUBE_VIDEO_ID = '4-PQBvqACec'
@@ -16,6 +22,7 @@ const QAJOBS_POST = 'https://buffer.com/resources/we-built-a-custom-workflow-wit
 const CONTEST = 'https://buffer.com/api/commit'
 const API_REFERENCE = 'https://developers.buffer.com/reference.html'
 const API_AUTH = 'https://developers.buffer.com/guides/authentication.html'
+const APP = 'https://lastcall.subash-pandey.com'
 const API_LIMITS = 'https://developers.buffer.com/guides/api-limits.html'
 
 function H2({ id, children }: { id: string; children: ReactNode }) {
@@ -31,6 +38,43 @@ function A({ href, children }: { href: string; children: ReactNode }) {
     <a href={href} className="text-primary hover:underline">
       {children}
     </a>
+  )
+}
+
+type Verdict = 'fresh' | 'stale' | 'checking' | 'cant' | 'held'
+
+/** A Lastcall label, drawn the way the app draws it (colours from Lastcall's base.ts). */
+function V({ k, children }: { k: Verdict; children: ReactNode }) {
+  return <span className={`vchip vchip--${k}`}>{children}</span>
+}
+
+function PullQuote({ children, who, href }: { children: ReactNode; who: string; href: string }) {
+  return (
+    <figure className="pullquote">
+      <blockquote>
+        <p>{children}</p>
+      </blockquote>
+      <figcaption>
+        <a href={href}>{who}</a>
+      </figcaption>
+    </figure>
+  )
+}
+
+/** A staged scene with its caption. A small replay control sits in the scene's top-right gutter; it remounts the
+    scene, so it plays from the start. */
+function SceneFigure({ scene: Scene, children }: { scene: ComponentType; children: ReactNode }) {
+  const [run, setRun] = useState(0)
+  return (
+    <figure className="lq-figure scene-figure">
+      <div className="scene-frame">
+        <Scene key={run} />
+        <button type="button" className="scene-replay" title="Replay" aria-label="Replay this animation" onClick={() => setRun((r) => r + 1)}>
+          <RotateCcw aria-hidden="true" />
+        </button>
+      </div>
+      <figcaption>{children}</figcaption>
+    </figure>
   )
 }
 
@@ -69,7 +113,7 @@ export default function BlogLastcall() {
   return (
     <main id="main-content" className="min-h-screen bg-background">
       <BlogToc articleRef={articleRef} />
-      <article ref={articleRef} className="post">
+      <article ref={articleRef} className="post post--lastcall">
         <Link
           to="/blog"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors mb-8 group"
@@ -93,9 +137,8 @@ export default function BlogLastcall() {
             {TITLE}
           </h1>
           <p className="text-base text-muted-foreground leading-relaxed mb-5">
-            A Buffer engineer's Pokémon cards kept selling before their posts went out. I spent 17 days building the
-            fix: an app that checks the links in your scheduled posts and holds the ones that point at something
-            that's gone.
+            An app that checks the links in your scheduled Buffer posts, and only pulls a post when it can prove the
+            link is dead. Built in 17 days, for a problem a Buffer engineer wrote about.
           </p>
           <div className="flex flex-wrap gap-1.5">
             {['TypeScript', 'Hono', 'SQLite', 'Buffer API'].map((tag) => (
@@ -107,21 +150,18 @@ export default function BlogLastcall() {
           </div>
         </header>
 
-        <figure className="mb-8">
-          <img
-            src="/blog/lastcall/banner.webp"
-            alt="Lastcall's queue view: four scheduled posts with their times and links. Two are Fresh, a job post is Stale because the job closed, and a hoodie post is lifted out of the queue as Held because the hoodie sold out."
-            className="w-full h-auto rounded-xl border border-border"
-            width={1600}
-            height={800}
-            loading="eager"
-          />
+        <figure
+          className="mb-8 bn-figure"
+          role="img"
+          aria-label="Lastcall's queue: four scheduled posts with their times and links. Two are Fresh, a job post is Stale because the job closed, and the hoodie post turns Stale when the hoodie sells out, then lifts out of the queue as Held."
+        >
+          <BannerDemo />
         </figure>
 
         <div className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground mb-6">
-          Try it: <A href="https://lastcall.subash-pandey.com">lastcall.subash-pandey.com</A>. I built Lastcall on the
-          Buffer API for <A href={CONTEST}>Buffer Commit</A>, Buffer's build contest, between October 28 and November
-          13, 2026. Winners are announced on December 7.
+          Try it: <A href={APP}>lastcall.subash-pandey.com</A>. I built Lastcall on the Buffer API for{' '}
+          <A href={CONTEST}>Buffer Commit</A>, Buffer's build contest, between October 28 and November 13, 2026. The
+          app screenshots below use made-up posts from Lastcall's preview build.
         </div>
 
         <hr className="border-border mb-10" />
@@ -133,12 +173,10 @@ export default function BlogLastcall() {
               had more than 1,000 spare Pokémon cards to sell, so he built a Mac app that lists each card in his online
               store and queues a post about it through Buffer. Near the end, he admits one problem he hadn't solved:
             </p>
-            <blockquote>
-              <p>
-                "Some cards have started selling before their scheduled posts go out, which means a post can point
-                to a card that's no longer available."
-              </p>
-            </blockquote>
+            <PullQuote who="Joe Birch, Buffer" href={JOE_POST}>
+              Some cards have started selling before their scheduled posts go out, which means a post can point to a
+              card that's no longer available.
+            </PullQuote>
             <p>
               He was thinking about a script that watches his stock and finds the matching Buffer post, "but there are
               some complexities there I haven't worked out yet."
@@ -153,226 +191,321 @@ export default function BlogLastcall() {
               By Friday, when it publishes, the shirt has sold out or the job has closed. The post goes out anyway.
               Watch the Wednesday column below: that's where the two weeks split.
             </p>
-            <GapWeek />
+            <SceneFigure scene={WeekScene}>
+              The same post, the same week. The two weeks split on Wednesday, when the tee sells out.
+            </SceneFigure>
             <p>
               Lastcall closes that gap. It connects to your Buffer account and checks the links in your scheduled
-              posts. When a link goes bad, it emails you, or it holds the post by moving it back to your drafts. When
+              posts. When a link goes bad, it emails you, or holds the post by moving it to your Buffer drafts. When
               the link comes back, it puts the post back in the queue, at its original time when it can.
+            </p>
+            <p>
+              Every link gets one of four labels: <V k="fresh">Fresh</V> (still true), <V k="stale">Stale</V> (no
+              longer true), <V k="checking">Checking</V> (one bad sign, waiting for a second look) or{' '}
+              <V k="cant">Can't check</V> (Lastcall couldn't read it). Only Stale can lead to a hold, and a post
+              Lastcall has moved to drafts shows as <V k="held">Held</V>.
             </p>
             <DemoVideo />
           </section>
 
           <section>
-            <H2 id="taking-it-on">Taking it on</H2>
-            <p>
-              Buffer opened its <A href={CONTEST}>Buffer Commit</A> contest at the end of October: 17 days to build
-              something useful on the Buffer API, signed in through Buffer, working with real posts. Joe was one of
-              its three judges, and I knew that when I chose his problem. It felt like the right size: small enough
-              to finish and annoying enough that people would want it fixed.
-            </p>
-            <p>
-              I wrote no app code on the first day. The whole idea rested on one question: can an app take a
-              scheduled post out of Buffer's queue and later put it back exactly as it was? If not, there was no
-              product. So I made a throwaway Bluesky account, scheduled some test posts, and tried it by hand.
-            </p>
-            <p>
-              My first edit failed. <A href={API_REFERENCE}>Buffer's API reference</A> says a field you leave out of an edit stays as it was, so I
-              sent only the change I wanted: "move this to drafts". Buffer rejected it with "Post must have either text
-              or media". Every edit has to carry the post's text, even when the text isn't changing. Once I sent the
-              text back with each edit, moving a post to drafts worked, sending it back to its original time worked,
-              and an image on the post survived the round trip. That one rule ended up shaping the whole app, and
-              I'll come back to it.
-            </p>
-            <p>
-              Then I built in the order that would prove the idea fastest. Instead of finishing each piece before
-              starting the next, I pushed one real post through the whole chain first: sign in, read the queue,
-              check one link, decide, hold, restore. It was rough, but on day three it worked end to end on a live
-              server, three days ahead of my plan. From then on I always had a working app, and each day made it
-              deeper.
-            </p>
-            <BuildTimeline />
-            <p>
-              Judges needed something they could break, so I also built a demo shop: a made-up brand with a T-shirt,
-              a gig, a job opening and a cap. The bar at the bottom of each item is the control. Press "Mark sold
-              out", and Lastcall checks every post that links there straight away.
-            </p>
-            <Screenshot
-              src="/blog/lastcall/demo-shop.webp"
-              alt="The Lastcall demo shop's product page for the Lastcall Tee, marked In stock, with a demo control bar at the bottom that says anyone can change this and a pink Mark sold out button."
-              caption="The live demo shop. Anyone can sell out the tee, and the shop resets every hour."
-              width={1400}
-              height={1180}
-            />
-            <p>
-              I built Lastcall with Claude Code, with two review agents watching the work. One read every change that
-              touched Buffer, sign-ins or the decision rules. The other checked each stage against real test results
-              before I moved on, and it didn't accept a claim in a commit message as proof of anything.
-            </p>
-          </section>
-
-          <section>
-            <H2 id="worst-mistake">The worst thing Lastcall can do</H2>
+            <H2 id="worst-mistake">Why it only acts on proof</H2>
             <p>
               The quick version of this app is easy: fetch each link, look for the words "sold out", and pull the
               post. I didn't build that version, because of what happens when it's wrong.
             </p>
             <p>
-              If Lastcall misses a sold-out page, you're no worse off than before you found it. If it holds a post
-              for a product that's still in stock, it has quietly cancelled your launch, and you may only notice when
-              launch day is quiet. The two mistakes aren't equal, so I gave Lastcall one rule above the rest: only
-              hold a post when you can show the proof. When it can't read a page, it says "Can't check" and leaves the
-              post alone.
+              If Lastcall misses a sold-out page, you're no worse off than before you installed it. If it holds a post
+              for a product that's still in stock, it has quietly cancelled your launch. So Lastcall has one rule above
+              the rest: hold a post only when you can show the proof. When it can't read a page, it says <V k="cant">Can't check</V>
+              and leaves the post alone.
             </p>
           </section>
 
           <section>
-            <H2 id="trust-the-shop">Trust the shop, not the page</H2>
+            <H2 id="trust-the-shop">Which clue decides</H2>
             <p>
-              Before writing any checks, I opened real pages by hand: 16 Shopify product pages from 9 stores, plus job
-              boards, event pages and videos. The store's own data feed (the product data a shop publishes for apps to
-              read) was right every time it answered. As far as
-              I can tell, the quick version would have gone wrong on two of those pages. One store's page carried an "out of stock" tag
-              while its own feed said the product was in stock. Another listed a product as sold out in some versions
-              and available in others.
+              Before writing any checks, I opened 16 Shopify product pages from 9 stores by hand, plus job boards,
+              event pages and videos. A Shopify store also publishes a product feed: a small file of stock data meant
+              for apps, not people. The feed was right every time it answered. The pages weren't. One store's page
+              carried an "out of stock" tag while its own feed said the product was in stock.
             </p>
             <p>
-              So Lastcall ranks its clues instead of trusting whichever one shouts loudest, and the first clue that
-              can answer decides.
+              So Lastcall reads its clues in a fixed order, strongest first, and the first one that answers decides.
+              Text like "sold out" never decides. Here is that store's page:
+            </p>
+            <SceneFigure scene={ClueScene}>
+                One real store page, read strongest first. The feed answered first and said in stock, so the post stays
+                Fresh. A checker that read the "out of stock" tag would have held it.
+              </SceneFigure>
+            <p>
+              The full rule list is in <A href={`${APP}/docs/verdicts`}>How Lastcall decides</A>, and the source it
+              reads for each platform is in <A href={`${APP}/docs/coverage`}>Platforms and coverage</A>.
             </p>
             <p>
-              Every decision comes with its proof. Open a stale post and Lastcall shows the sentence it based the
-              call on: which source it read, what that source said, and when.
+              The code that reads pages never makes the call. It only reports what it found, where and when, and a
+              separate set of rules, under 100 lines, decides. So every verdict comes with its proof: open a <V k="stale">Stale</V> post
+              and Lastcall shows which source it read, what that source said, and when.
             </p>
-            <Screenshot
-              src="/blog/lastcall/evidence.webp"
-              alt="A stale post in the Lastcall timeline with its evidence open. The post links to shop.example.com/kenya and is marked Stale: sold out. The evidence says the shop's product feed said available=false at 12:00 UTC on 7 November. Beside it: It publishes in 2 hours unless you hold it, and a Hold post button."
-              caption="A stale post with its evidence open, from Lastcall's preview build with sample data."
-              width={1400}
-              height={655}
-            />
+            <SceneFigure scene={EvidenceDemo}>
+                A Stale post with its evidence open: the source, what it said, and when. Hold post moves it to your
+                Buffer drafts.
+              </SceneFigure>
             <p>
-              That's also why I kept AI out of the decision. With fixed rules, the explanation is the rule that fired.
+              It's also why I kept AI out of the decision. With fixed rules, the explanation is the rule that fired.
               With a model, I'd be guessing at why it decided.
             </p>
           </section>
 
           <section>
-            <H2 id="look-twice">Look twice before you act</H2>
+            <H2 id="look-twice">Weak clues get a second look</H2>
             <p>
-              Some clues are weaker than others. A page that answers "not found" might be gone for good, or the site
-              might be having a bad minute. So a missing page only makes Lastcall suspicious, and nothing happens to
-              the post until a second look ten minutes later agrees. The third preset above shows it: set the page to
-              "Not found" and the verdict is Checking, not Stale.
+              A page that answers "not found" might be gone for good, or the site might be having a bad minute. So one
+              "not found" only makes a link <V k="checking">Checking</V>. Lastcall looks again ten minutes later and holds the post only if
+              the second look agrees.
             </p>
             <p>
-              A review agent caught my worst idea here. I had treated a job that vanished from a company's job list as
-              closed. It pointed out that a company can hide a job from its list and keep it open to anyone with the
-              link. Now a job only counts as closed when its own page is gone, and it gets the same second look.
-            </p>
-            <p>
-              The way back is just as careful. A post held because the shop said "sold out" returns only when the shop
+              Restoring is just as careful. A post held because the shop said "sold out" comes back only when the shop
               says "in stock" on two checks, five minutes apart. A page that loads isn't enough, because a sold-out
               page loads just fine.
             </p>
-          </section>
-
-          <section>
-            <H2 id="buffer-api">How Lastcall works with Buffer</H2>
+            <SceneFigure scene={LookTwiceScene}>
+                One "not found" waits. The post is held only when a second look, ten minutes later, agrees.
+              </SceneFigure>
             <p>
-              Buffer stays in charge of your posts. Lastcall never publishes anything and never rewrites a post on its
-              own. Mostly, it moves posts between your queue and your drafts. If a post is held, you can ask it to swap
-              the dead link for a new one, and it checks the new link first.
-            </p>
-            <p>
-              You start by clicking "Sign in with Buffer" and approving four permissions: read your account, read your
-              posts, create and manage your posts, and stay signed in. After that, Lastcall talks to two kinds of places. It asks Buffer what's
-              scheduled, and it asks the shops and job boards whether those things still exist.
-            </p>
-            <BufferSequence />
-            <p>
-              Buffer's API speaks GraphQL, which lets one request ask for several things at once, so one read brings
-              back 50 scheduled posts along with your channels. Lastcall reads the next 30 days of your queue. Buffer
-              can't tell an app when something changes, so Lastcall asks again every three hours. Checking a link
-              doesn't use Buffer at all, so links are checked more often, and every five minutes in the last 20
-              minutes before a post goes out.
-            </p>
-            <p>
-              A hold is the day-one lesson in practice: read the post, then send its text straight back with the
-              change. If you've edited the post since the last check, Lastcall checks the link again first. In Buffer,
-              the held tag shows why a post moved.
-            </p>
-            <p>
-              Sign-in has its own trap. <A href={API_AUTH}>Buffer's refresh tokens work once</A>, and sending a used one
-              again cancels every token for that sign-in, so the user has to sign in again. Two background jobs
-              refreshing at the same moment would do exactly that. So only one part of Lastcall may refresh a user's
-              token, and everything else waits for its answer.
-            </p>
-            <p>
-              <A href={API_LIMITS}>Buffer gives each app one allowance of requests</A>, shared by every user, judges
-              included. A careless app could use it up for everyone, so every request goes through one gate that
-              counts it, and Lastcall can't send a publish request at all. The whole demo, from signing in to deleting
-              the sample post, takes 8 requests.
+              One of these rules came from a review. I built Lastcall with Claude Code, and a review agent read every
+              change that touched Buffer, sign-ins or the decision rules. I had treated a job that vanished from a
+              company's job list as closed. The agent pointed out that a company can hide a job from its list and keep
+              it open to anyone with the link. Now a job only counts as closed when its own page is gone, seen twice.
             </p>
           </section>
 
           <section>
             <H2 id="real-links">Testing it on 150 real links</H2>
             <p>
-              Careful rules can still be wrong, so I built a test that runs Lastcall against the real web. It gathers
-              150 live product and job links whose true status it can look up, runs each one through Lastcall, and
-              compares the answers. In the grid below, each square is one link. The filled squares are the ones
-              Lastcall would act on.
+              Careful rules can still be wrong, so I built a test that runs Lastcall against the real web: 150 live
+              product and job links whose true status the test can look up, each run through Lastcall and compared.
+              Each square below is one link. The filled squares are the ones Lastcall would act on.
             </p>
-            <HarnessGrid />
+            <SceneFigure scene={HarnessScene}>
+              The accuracy test on November 9: 150 real links, one square each, compared with their known answers.
+            </SceneFigure>
             <p>
-              Every link Lastcall called stale was stale. It caught 59 of the 62 stale links, and the three it missed
-              were job pages still waiting for their second look. That's the price of looking twice, and I'm happy to
-              pay it.
-            </p>
-            <p>
-              The same test decides whether Lastcall may act on its own. It runs every night on the server, and if a
-              run ever finds one wrong "stale", Lastcall stops holding posts by itself and only emails you until the
-              next clean run.
+              Every link Lastcall called <V k="stale">Stale</V> was stale. It caught 59 of the 62 stale links, and the three it missed
+              were job pages still waiting for their second look. That's the price of looking twice. The three <V k="cant">Can't check</V>
+              links were on Amazon, Etsy and Kickstarter, which don't allow automated checks.
             </p>
             <p>
-              The test has limits. Most of its links come from Shopify and WooCommerce stores, where Lastcall reads the
-              store's own feed, so it mostly tests the easiest path. Its three closed jobs are made-up links, not real
-              jobs that closed.
+              The same test decides whether Lastcall may act on its own. It runs every night, and if a run finds even
+              one wrong Stale, Lastcall stops holding posts by itself and only emails you until the next clean run.
             </p>
             <p>
-              It also missed the one real bug I've found so far. In production, two Allbirds links sat at "Can't
-              check" for 11 days. Both products had been removed, and their pages redirected to a collection page.
-              Lastcall has a rule for exactly that, but the collection page was too big for Lastcall to read, so it
-              threw away the whole answer, redirect included. It failed the safe way, since "Can't check"
-              never moves a post. I fixed it on November 23, after the contest closed. The test couldn't have caught
-              it: it picks products from each store's own product list, and a removed product isn't on that list.
+              A second check is public. The <A href={`${APP}/proof`}>Proof page</A> lists 45 live pages on 22
+              platforms, with at least one still-true and one no-longer-true page for each, and the right answer
+              written down before Lastcall read them. On November 9 it got all 45 right. It reaches different sites
+              too: in the 150-link test every catch came from a shop's feed, and here most came from looking twice.
+            </p>
+            <SceneFigure scene={ProofScene}>
+              The public live check on November 9: 45 pages on 22 platforms, all answered right. Most were caught by
+              looking twice, the opposite of the 150-link test, where every catch came from a shop's feed.
+            </SceneFigure>
+            <p>
+              Both tests have limits. Most of the 150 links come from Shopify and WooCommerce stores, the easiest case.
+              Its three closed jobs are made-up links, not real jobs that closed. And it only sees products a store
+              still lists, so it missed the one real bug I've found so far: two deleted products redirected to a page
+              too big for Lastcall to read, and sat at <V k="cant">Can't check</V> until I fixed it. That's the safe way to fail, since
+              Can't check never moves a post.
             </p>
           </section>
 
           <section>
-            <H2 id="still-open">What's still open</H2>
+            <H2 id="good-guest">Checking sites it doesn't own</H2>
             <p>
-              Lastcall has no real users yet. Every number in this post comes from my tests and my own runs on a
-              throwaway account.
+              Lastcall reads pages it doesn't own, so it tries to behave like a polite visitor. It names itself in
+              every request, waits 5 seconds between requests to the same site, and backs off for as long as a site
+              asks. Amazon's terms forbid automated checks, and Etsy and Kickstarter block them, so their links show
+              <V k="cant">Can't check</V>, and Lastcall doesn't try to get around that. Site owners can see exactly what it sends on{' '}
+              <A href={`${APP}/about-checker`}>About the checker</A>.
             </p>
             <p>
-              Some sites stay out of reach. Amazon forbids automated checks, and Etsy and Kickstarter block them, so
-              their links show "Can't check". Joe's own setup would be split: his store runs on WooCommerce, which
-              Lastcall can read when the store leaves its public product data switched on, but his eBay listings would
-              show "Can't check".
+              Fetching links that users supply is also a security risk, because a link can point at the server's own
+              private network. Lastcall checked each site's address before fetching it, but the fetch then looked the
+              address up a second time, so a site could give the check a safe answer and the fetch a private one. On
+              the last day of the contest I made the check and the connection share one lookup.
+            </p>
+          </section>
+
+          <section>
+            <H2 id="buffer-api">Three surprises in the Buffer API</H2>
+            <p>
+              Buffer can't tell an app when something changes, so Lastcall has to ask. I gave it a budget of 12 Buffer
+              requests per user per day, and hourly syncs alone would have spent 24. So it reads your queue every three
+              hours, and again when you open the app. Checking a link doesn't touch Buffer at all, so links are checked
+              far more often: every 15 minutes, and every 5 in the last 20 minutes before a post goes out.
+            </p>
+            <SceneFigure scene={BufferScene}>
+                Everything Lastcall sends for one post, in order. Checking the shop costs Buffer nothing. A hold costs
+                two requests, because Lastcall reads the post right before it edits it.
+              </SceneFigure>
+            <p>
+              <strong>Every edit has to resend the text.</strong> On day one, before any app code, I scheduled test
+              posts on a throwaway Bluesky account and tried to move one to drafts.{' '}
+              <A href={API_REFERENCE}>Buffer's API reference</A> says a field you leave out of an edit stays as it was,
+              so I sent only the change. Buffer rejected it with "Post must have either text or media". Once I sent the
+              text back with each edit, the post went to drafts and back to its original time with its image intact.
+              That's why a hold reads the post first.
+            </p>
+            <p>
+              <strong>Refresh tokens work once.</strong> <A href={API_AUTH}>Sending a used one again</A> cancels every
+              token for that sign-in, and the user has to sign in again. Two background jobs refreshing at the same
+              moment would do exactly that, so only one part of Lastcall refreshes tokens and everything else waits
+              for it.
+            </p>
+            <p>
+              <strong>The request allowance is shared.</strong>{' '}
+              <A href={API_LIMITS}>Buffer gives each app one allowance</A> for all of its users, judges included, so
+              every request goes through one gate that counts it, and Lastcall can't send a publish request at all.
+              The whole demo, from signing in to deleting the sample post, takes 8 requests.
+            </p>
+            <p>
+              Lastcall also writes down every edit before sending it. If Buffer's answer gets lost, it re-reads the
+              post a minute later and records what Buffer actually shows, so it never believes a post is held when it
+              isn't.
+            </p>
+          </section>
+
+          <section>
+            <H2 id="your-queue">What it changes in your queue</H2>
+            <p>
+              Lastcall never publishes anything and never rewrites a post on its own. It moves posts between your
+              queue and your drafts, and it steps back as soon as you step in: if you change a held post in Buffer
+              yourself, Lastcall lets it go.
+            </p>
+            <p>
+              Two tools build on the hold. <strong>Quick Swap</strong> fixes a held post: give it a new link, like a
+              restock sign-up or another job, and Lastcall checks it first. Only if it's <V k="fresh">Fresh</V> does Lastcall swap that
+              one link and put the post back.
+            </p>
+            <SceneFigure scene={QuickSwapDemo}>
+                Quick Swap on a held post: the new link is checked first, and only that link changes before the post
+                goes back in the queue.
+              </SceneFigure>
+            <p>
+              <strong>Hush</strong> is a pause button for bad news or an outage. It holds every post due in the next 24
+              hours, 72 hours or 30 days, and nothing comes back until you unhush, not even a post whose product
+              restocks. <A href={`${APP}/docs/holds`}>Holds and restores</A> covers both tools.
+            </p>
+            <SceneFigure scene={HushDemo}>Hush over the next 72 hours: each post due in that window is held, one by one.</SceneFigure>
+            <p>
+              Not every problem is a reason to hold. A page can be in stock and still make a bad post, because the
+              preview card under the link has no title or a broken image. Lastcall shows that on the post in the app,
+              but never emails or holds for it. Emails are kept for things that make a post untrue.
+            </p>
+          </section>
+
+          <section>
+            <H2 id="what-you-see">What you see in the app</H2>
+            <p>
+              The top of the queue is one sentence: "2 posts need you", or "All 6 checked posts are still true". That
+              sentence meets the same bar as a hold. "Still true" only counts posts whose stock or status Lastcall
+              actually read, and a queue with any post Lastcall can't read is never told it's all fine.
+            </p>
+            <Screenshot
+              src="/blog/lastcall/queue-head.webp"
+              alt="The top of Lastcall's timeline. The headline reads 2 posts need you. Under it: 14 upcoming, 13 with links, 8 read at the source, 1 blocked, 1 checking. Two cards: a sold-out coffee post due in 2 hours and a closed job post due in 2 days. Below, counts of 2 Stale, 1 Held, 2 Can't check, 8 Fresh and 1 No link, with the last sync and next check times."
+              caption="The headline counts what needs you. The line under it says how much of the queue Lastcall read at the source."
+              width={1400}
+              height={649}
+            />
+            <p>
+              Insights uses only what Lastcall already has, since Buffer gives apps no engagement numbers and every
+              extra request comes out of the shared allowance. It shows which links several posts depend on, the posts
+              Lastcall can't vouch for and why, how much of your queue it can read, and what it caught and restored in
+              the last 7 or 30 days.
+            </p>
+            <Screenshot
+              src="/blog/lastcall/insights-reach.webp"
+              alt="One link, many posts on Lastcall's Insights page. A winter-roast product link marked Fresh runs as a line across the next 30 days with six post markers on four channels. A job link marked Stale has two posts on one channel, its line shaded."
+              caption="One link, many posts: each line is a link, each dot a post that depends on it. If the Stale job link stays dead, both of its posts go with it."
+              width={1400}
+              height={477}
+            />
+            <p>
+              Emails follow the same rule: one per change, the verdict first in the subject ("Stale:", "Held:",
+              "Restored:"), and one button. You can switch to a daily digest at 08:00 instead. One email comes before
+              anything happens: if a link can't be checked and its post is due within two hours, Lastcall tells you,
+              because that's a post it can't protect.
+            </p>
+            <SceneFigure scene={HeldEmailDemo}>One email per change: Held when the bags sell out, Restored when they're back.</SceneFigure>
+            <p>
+              A team can get the same messages in a Discord or Slack channel, so whoever is on shift sees them, not
+              only the account owner's inbox. They go out at once, even when emails come as a digest. Setting one up
+              takes a webhook URL; <A href={`${APP}/docs/team-alerts`}>Team alerts</A> has the steps.
+            </p>
+            <SceneFigure scene={TeamAlertDemo}>The same Held alert in a Slack channel and a Discord channel, with its evidence line.</SceneFigure>
+          </section>
+
+          <section>
+            <H2 id="taking-it-on">How the 17 days went</H2>
+            <p>
+              Buffer opened its <A href={CONTEST}>Buffer Commit</A> contest at the end of October: 17 days to build
+              something useful on the Buffer API, signed in through Buffer, working with real posts. Joe was one of its
+              three judges, so picking his problem meant I couldn't get away with half an answer.
+            </p>
+            <p>
+              Day one was the Buffer test above, with no app code. If a post couldn't leave the queue and come back
+              exactly as it was, there was no product. Then I pushed one real post through the whole chain before
+              finishing any single piece: sign in, read the queue, check one link, decide, hold, restore. It was rough,
+              but on day three it worked end to end on a live server. About two-thirds of the code came after November
+              5. A second review agent checked each stage against real test results before I moved on, and it didn't
+              accept a commit message as proof of anything.
+            </p>
+            <SceneFigure scene={BuildScene}>
+              The 17 days. The loop worked on day three, and about two-thirds of the code came after November 5.
+            </SceneFigure>
+            <p>
+              Judges needed something they could break, so the demo shop is a made-up brand with a T-shirt, a gig, a
+              job opening and a cap. Press "Mark sold out" on an item, and Lastcall checks every post that links there
+              straight away. Set a page to "Not found" instead, and the post stays at <V k="checking">Checking</V> until the second look.
+            </p>
+            <SceneFigure scene={SellOutDemo}>
+                The <A href="https://lastcall-shop.subash-pandey.com/products/lastcall-tee">live demo shop</A> selling out. The shop's own feed
+                changes first, then the post that links there goes from Fresh to Stale. Anyone can do this, and the shop
+                resets every hour.
+              </SceneFigure>
+          </section>
+
+          <section>
+            <H2 id="still-open">What it can't do yet</H2>
+            <p>
+              Joe's own setup would be split. His store runs on WooCommerce, which Lastcall can read when the store
+              leaves its public product data switched on. His eBay listings would show <V k="cant">Can't check</V>.
             </p>
             <p>
               The second look has a cost too. A page that disappears less than ten minutes before its post goes out
               will still publish.
             </p>
+          </section>
+
+          <section>
+            <H2 id="whats-next">What's next</H2>
+            <p>Four things are next on the list.</p>
+            <ul>
+              <li>
+                More platforms, each with tests on real pages. A new platform only counts as covered once it has live
+                pages with known answers, the way the Proof page checks the current 22.
+              </li>
+              <li>Maybe signing in with other schedulers, not only Buffer. The link checks don't depend on Buffer.</li>
+              <li>Tenant management, so one team can look after several brands or clients from one account.</li>
+            </ul>
             <p>
               Joe wrote that there were complexities he hadn't worked out. Most of them came down to one question: how
-              sure do you need to be before you stop someone's post? In Lastcall, that answer is a short list of rules,
-              kept apart from the code that reads pages. The Allbirds fix changed how pages are read. The rules didn't
-              change.
+              sure do you need to be before you touch someone's post? Lastcall's answer is a short list of rules, each
+              of which can show its proof, and a plain <V k="cant">Can't check</V> whenever it can't.
             </p>
           </section>
         </div>
+
 
         <BlogNav />
       </article>
