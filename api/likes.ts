@@ -24,6 +24,7 @@ export const BLOG_SLUGS: readonly string[] = [
   'rag-pipeline',
   'steam-genre-networks',
   'ml-from-scratch',
+  'building-lastcall',
 ]
 
 const KNOWN = new Set(BLOG_SLUGS)
