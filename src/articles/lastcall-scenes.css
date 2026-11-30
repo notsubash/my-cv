@@ -1,0 +1,197 @@
+/* Lastcall's look on the kit's tokens (Lastcall src/web/css/base.ts). Sofia Sans is declared in lastcall-quickswap.css. */
+.lc .ss-stage {
+  --ss-font: 'Sofia Sans', system-ui, sans-serif;
+  --ss-accent: #d6006b;
+  --ss-accent-text: #b8005c;
+  --ss-accent-soft: #ffe8f3;
+  --ss-accent-2: #d6006b; /* no gradient in meters: one pink */
+  --lc-fresh: #15803d;
+  --lc-fresh-bg: #e8f7ee;
+  --lc-stale: #5b2bc4;
+  --lc-stale-bg: #f1ecff;
+  --lc-held: #c80062;
+  --lc-held-bg: #ffe8f3;
+  --lc-quiet: #525252;
+  --lc-quiet-bg: #f0f0f0;
+  overflow: hidden;
+  background: var(--ss-well);
+}
+.lc .ss-stage[data-theme='dark'] {
+  --ss-accent: #ff5fae;
+  --ss-accent-2: #ff5fae;
+  --lc-fresh: #3dd68c;
+  --lc-fresh-bg: rgb(61 214 140 / 0.12);
+  --lc-stale: #b9a2ff;
+  --lc-stale-bg: rgb(157 123 255 / 0.15);
+  --lc-held: #ff85c1;
+  --lc-held-bg: rgb(255 95 174 / 0.14);
+  background: #050505;
+}
+
+.lc .lcs-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.lc .lcs-chip--fresh { color: var(--lc-fresh); background: var(--lc-fresh-bg); }
+.lc .lcs-chip--stale { color: var(--lc-stale); background: var(--lc-stale-bg); }
+.lc .lcs-chip--held { color: var(--lc-held); background: var(--lc-held-bg); }
+.lc .lcs-chip--quiet { color: var(--lc-quiet); background: var(--lc-quiet-bg); }
+
+/* A Lastcall window pinned top and sides, off the bottom */
+.lc .lcs-win { position: absolute; top: 28px; left: 48px; width: 624px; height: 440px; }
+.lc .lcs-body { height: 100%; padding: 18px 24px; background: var(--ss-surface); }
+.lc .lcs-day { display: block; margin-bottom: 14px; font-size: 12px; font-weight: 600; color: var(--ss-text); }
+.lc .lcs-clock { display: block; font-size: 22px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ss-text-strong); }
+.lc .lcs-words { font-size: 15px; line-height: 1.35; color: var(--ss-text-strong); }
+.lc .lcs-link { font-size: 13px; color: var(--ss-text); text-decoration: underline; text-decoration-color: var(--ss-line); text-underline-offset: 3px; }
+.lc .lcs-meta { font-size: 12px; line-height: 1.4; color: var(--ss-text); }
+
+.lc .ss-stage[data-layout='compact'] .lcs-win { top: 16px; left: 16px; width: 430px; height: 520px; }
+.lc .ss-stage[data-layout='compact'] .lcs-body { padding: 14px 16px; }
+.lc .ss-stage[data-layout='compact'] .lcs-body > * { width: 294px; }
+.lc .ss-stage[data-layout='compact'] .lcs-clock { font-size: 17px; }
+
+/* ── Evidence ── */
+.ev .ev-post { display: grid; grid-template-columns: 72px minmax(0, 1fr) 176px; column-gap: 16px; align-items: start; }
+.ev .ev-time { display: grid; gap: 4px; }
+.ev .ev-post .lcs-clock { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: transparent; transition: text-decoration-color 0.35s ease; }
+.ev .ev-post[data-held] .lcs-clock { text-decoration-color: var(--lc-held); }
+.ev .ev-main { display: grid; gap: 4px; min-width: 0; justify-items: start; }
+.ev .ev-show { margin-top: 8px; }
+.ev .ev-proof { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--ss-raised); box-shadow: inset 0 0 0 1px var(--ss-line-faint); will-change: transform; }
+.ev .ev-proof-text { font-size: 13px; line-height: 1.45; color: var(--ss-text-strong); }
+.ev .ev-side { display: grid; gap: 10px; justify-items: start; }
+.ev .ev-note { min-height: 34px; }
+
+.ev .ss-stage[data-layout='compact'] .ev-post { grid-template-columns: 48px minmax(0, 1fr); column-gap: 10px; row-gap: 12px; }
+.ev .ss-stage[data-layout='compact'] .ev-side { grid-column: 2; display: flex; align-items: center; gap: 10px; }
+.ev .ss-stage[data-layout='compact'] :is(.ev-note, .lcs-day, .ev-main > .lcs-meta) { display: none; }
+
+/* ── Hush ── */
+.hu .hu-head { display: grid; gap: 4px; }
+.hu .hu-title { font-size: 18px; font-weight: 700; color: var(--ss-text-strong); }
+.hu .hu-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; }
+.hu .hu-progress { display: grid; gap: 8px; margin-top: 14px; }
+.hu .hu-count { display: block; }
+.hu .hu-count .ss-states { vertical-align: baseline; }
+.hu .hu-meter { width: 100%; }
+.hu .hu-rows { display: grid; margin-top: 12px; padding: 0; list-style: none; }
+.hu .hu-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--ss-line-faint);
+}
+.hu .hu-time { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ss-text-strong); }
+
+.hu .ss-stage[data-layout='compact'] .hu-controls { flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
+.hu .ss-stage[data-layout='compact'] .lcs-win { height: 560px; }
+.hu .ss-stage[data-layout='compact'] .hu-row { grid-template-columns: 76px minmax(0, 1fr) auto; column-gap: 8px; }
+
+/* ── The held email on a phone: centered, running off the bottom ── */
+.em .em-phone { position: absolute; top: 24px; left: 50%; translate: -50% 0; }
+.em .ss-stage[data-layout='compact'] .em-phone { top: 16px; }
+
+/* ── Team alerts ── */
+.ta .ta-win { position: absolute; top: 28px; left: 32px; width: 520px; height: 360px; }
+.ta .ta-side { display: grid; gap: 10px; align-content: start; padding: 48px 16px 16px; }
+.ta .ta-channel { font-size: 13px; color: var(--ss-text); }
+.ta .ta-channel--on { font-weight: 700; color: var(--ss-text-strong); }
+.ta .ta-main { display: flex; flex-direction: column; height: 100%; padding: 14px 16px; background: var(--ss-surface); }
+/* Chat stacks from the bottom, as Slack does; the column stays clear of the Discord card */
+.ta .ta-feed { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; max-width: 330px; padding-bottom: 36px; }
+.ta .ta-head { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--ss-line-faint); }
+.ta .ta-name { font-size: 14px; font-weight: 700; color: var(--ss-text-strong); }
+.ta .ta-msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; padding: 8px 0; }
+.ta .ta-avatar { width: 36px; height: 36px; border-radius: 8px; background: var(--ss-ink-2); }
+.ta .ta-avatar--app { display: grid; place-items: center; background: #0a0a0a; color: #fafafa; }
+.ta .ta-col { display: grid; gap: 4px; min-width: 0; align-content: start; }
+.ta .ta-msg--filler .ta-col { gap: 8px; padding-top: 4px; }
+.ta .ta-who { font-size: 14px; font-weight: 700; color: var(--ss-text-strong); }
+.ta .ta-app { margin-left: 4px; padding: 1px 4px; border-radius: 3px; font-size: 10px; font-weight: 700; color: var(--ss-text); background: var(--ss-ink-1); }
+.ta .ta-when { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--ss-text-faint); }
+.ta .ta-title { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--ss-text-strong); }
+.ta .ta-line { font-size: 13px; line-height: 1.4; color: var(--ss-text); }
+.ta .ta-proof { font-family: var(--ss-mono, ui-monospace, monospace); font-size: 12px; }
+
+/* Discord: a satellite card in front of the Slack window's right edge, arriving a beat later */
+.ta .ta-discord {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 300px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-satellite);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  will-change: transform;
+}
+.ta .ta-discord[data-on] { opacity: 1; transform: none; }
+.ta .ta-dhead { display: flex; align-items: center; gap: 8px; height: 20px; margin-bottom: 10px; }
+.ta .ta-embed { display: grid; gap: 4px; padding: 8px 10px 8px 24px; border-radius: 4px; background: var(--ss-raised); box-shadow: inset 3px 0 0 var(--lc-held); }
+
+.ta .ss-stage[data-layout='compact'] .ta-win { top: 16px; left: 16px; width: 430px; height: 520px; }
+.ta .ss-stage[data-layout='compact'] .ta-main > * { width: 294px; }
+.ta .ss-stage[data-layout='compact'] .ta-feed { justify-content: flex-start; padding-bottom: 0; }
+.ta .ss-stage[data-layout='compact'] .ta-msg--filler { display: none; }
+.ta .ss-stage[data-layout='compact'] .ta-dhead { margin-bottom: 6px; }
+.ta .ta-same { display: block; padding-left: 24px; font-size: 13px; color: var(--ss-text); }
+.ta .ss-stage[data-layout='compact'] .ta-discord { left: 16px; right: auto; top: auto; bottom: 16px; width: 326px; }
+
+/* ── The banner: dark, a departures board; the held post lifts out and leaves a dashed gap ── */
+.bn .bn-win { position: absolute; top: 24px; left: 40px; width: 640px; height: 420px; }
+.bn .bn-body { height: 100%; padding: 14px 18px; background: var(--ss-surface); }
+.bn .bn-head { margin-bottom: 10px; padding-left: 12px; }
+.bn .bn-next { font-size: 13px; font-weight: 700; color: var(--ss-text-strong); }
+.bn .bn-today { font-size: 12px; color: var(--ss-text-faint); }
+.bn .bn-rows { display: grid; gap: 12px; padding: 0; list-style: none; }
+.bn .bn-slot { position: relative; }
+.bn .bn-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  column-gap: 14px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--ss-raised);
+  box-shadow: inset 0 0 0 1px var(--ss-line-faint);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.3, 0.5, 1);
+  will-change: transform;
+}
+/* Held: the post rises a little out of the queue and is highlighted. Straight up, no tilt. */
+.bn .bn-slot[data-lifted] .bn-row {
+  z-index: 1;
+  /* A lighter pink than the Held chip, so the chip still reads on it */
+  background: color-mix(in srgb, var(--lc-held-bg) 45%, var(--ss-surface));
+  box-shadow: inset 0 0 0 1.5px var(--lc-held), 0 12px 24px -10px color-mix(in srgb, var(--lc-held) 40%, transparent);
+  transform: translateY(-6px);
+}
+.bn .bn-clock { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ss-text-strong); }
+.bn .bn-main { display: grid; gap: 2px; min-width: 0; }
+.bn .bn-words { font-size: 14px; color: var(--ss-text-strong); }
+.bn .bn-link { font-size: 11.5px; color: var(--ss-text-faint); }
+
+.bn .ss-stage[data-layout='compact'] .bn-win { top: 16px; left: 16px; width: 430px; height: 440px; }
+.bn .ss-stage[data-layout='compact'] .bn-body { padding: 12px 14px; }
+.bn .ss-stage[data-layout='compact'] .bn-body > * { width: 300px; }
+.bn .ss-stage[data-layout='compact'] .bn-row { grid-template-columns: 46px minmax(0, 1fr); row-gap: 6px; }
+.bn .ss-stage[data-layout='compact'] .bn-row > :last-child { grid-column: 2; justify-self: start; }
+.bn .ss-stage[data-layout='compact'] .bn-clock { font-size: 16px; }
+.bn .ss-stage[data-layout='compact'] .bn-words { white-space: normal; }
+
+/* The banner sits on the page like the old banner image: rounded, no border */
+.bn-figure .ss-fit, .bn-figure .ss-stage { border-radius: var(--radius-lg, 12px); }
+
+.bn .ss-stage[data-layout='compact'] .bn-rows { gap: 8px; }
+.bn .ss-stage[data-layout='compact'] .bn-row { padding: 8px 10px; }

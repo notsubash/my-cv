@@ -1,0 +1,133 @@
+/* Sofia Sans is declared in lastcall-quickswap.css; the same tokens map Lastcall's light look onto the kit */
+.so .ss-stage {
+  --ss-font: 'Sofia Sans', system-ui, sans-serif;
+  --ss-accent: #d6006b;
+  --so-pink: #ff5fae;
+  --so-fresh: #15803d;
+  --so-fresh-bg: #e8f7ee;
+  --so-stale: #5b2bc4;
+  --so-stale-bg: #f1ecff;
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+/* The shop: pinned top-left, off the bottom */
+.so .so-win {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+  width: 520px;
+  height: 420px;
+}
+
+.so .so-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fafafa;
+}
+
+.so .so-product {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: center;
+  padding: 24px;
+}
+
+.so .so-photo {
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  border: 1px solid var(--ss-line-faint);
+}
+
+.so .so-info { display: grid; gap: 10px; justify-items: start; }
+.so .so-name { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #0a0a0a; }
+.so .so-price { font-size: 17px; color: #0a0a0a; }
+
+/* The demo bar: the real shop's is black; here it is a light panel with the same pink rule and button, so the
+   scene keeps one theme */
+.so .so-control {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding: 16px 24px 64px;
+  background: #f0f0f0;
+  border-top: 3px solid var(--so-pink);
+}
+.so .so-control-title { font-size: 14px; font-weight: 700; color: #0a0a0a; }
+
+.so .so-sell {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--so-pink);
+  color: #000;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+.so .so-sell[data-pressed] { background: #ff85c1; }
+.so .so-sell[data-done] { opacity: 0.55; }
+
+/* The Lastcall post: a card in front of the shop, straddling its right edge */
+.so .so-card {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  width: 296px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-satellite);
+}
+
+.so .so-post {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 10px;
+  align-items: start;
+}
+.so .so-clock { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ss-text-strong); line-height: 1.2; }
+.so .so-main { display: grid; gap: 3px; min-width: 0; }
+.so .so-words { font-size: 14px; line-height: 1.35; color: var(--ss-text-strong); }
+.so .so-link { font-size: 12px; color: var(--ss-text); }
+.so .so-verdict { grid-column: 2; }
+
+.so .so-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.so .so-chip--fresh { color: var(--so-fresh); background: var(--so-fresh-bg); }
+.so .so-chip--checking { width: 92px; height: 22px; justify-content: center; color: #525252; box-shadow: inset 0 0 0 1px #c4c4c4; }
+.so .so-chip--checking .ss-spinner { display: block; flex: none; }
+.so .so-chip--stale { color: var(--so-stale); background: var(--so-stale-bg); }
+
+.so .so-evidence {
+  will-change: transform;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ss-line-faint);
+}
+.so .so-evidence-text { font-size: 12px; line-height: 1.45; color: var(--ss-text); }
+
+/* Phone column: the shop runs off the right and bottom; the post card sits over its lower half, inside the stage */
+.so .ss-stage[data-layout='compact'] .so-win { top: 16px; left: 16px; width: 420px; height: 440px; }
+.so .ss-stage[data-layout='compact'] .so-product { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
+.so .ss-stage[data-layout='compact'] .so-name { font-size: 26px; }
+.so .ss-stage[data-layout='compact'] .so-control { margin-top: 0; padding: 14px 110px 16px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+.so .ss-stage[data-layout='compact'] .so-win { height: 500px; }
+.so .ss-stage[data-layout='compact'] .so-card { right: 16px; bottom: 16px; width: 326px; }

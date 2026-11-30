@@ -12,7 +12,8 @@ function useTocItems(articleRef: RefObject<HTMLElement | null>) {
 
   useEffect(() => {
     if (!articleRef.current) return
-    const headings = articleRef.current.querySelectorAll<HTMLHeadingElement>('h2[id], h3[id]')
+    // The site footer's contact line is an h2 inside the article; it isn't a section of the post
+    const headings = articleRef.current.querySelectorAll<HTMLHeadingElement>(':is(h2, h3)[id]:not(.site-foot *)')
     const result: TocItem[] = []
     headings.forEach(h => {
       const level = h.tagName === 'H2' ? 2 : 3

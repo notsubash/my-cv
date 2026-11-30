@@ -1,0 +1,45 @@
+/* Fig. 6: the accuracy test in a terminal. One lit colour, Lastcall's pink, for what Lastcall would act on. */
+.hx .ss-stage { --hx-pink: #ff5fae; --hx-quiet: #3a3a40; --hx-line: #6b6b74; }
+.hx .hx-win { position: absolute; top: 28px; left: 48px; width: 624px; height: 400px; }
+.hx .hx-win .ss-term { font-size: 12.5px; }
+
+.hx .hx-grid {
+  display: grid;
+  grid-template-columns: repeat(25, 14px);
+  gap: 4px;
+  margin: 12px 0 4px;
+}
+.hx .hx-sq {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.hx .hx-sq[data-on] { opacity: 1; transform: none; }
+.hx .hx-sq[data-kind='caught'] { background: var(--hx-pink); }
+.hx .hx-sq[data-kind='missed'] { box-shadow: inset 0 0 0 1.5px var(--hx-pink); }
+.hx .hx-sq[data-kind='cant'] { outline: 1.5px dashed var(--hx-line); outline-offset: -1.5px; }
+.hx .hx-sq[data-kind='fresh'] { background: var(--hx-quiet); }
+
+.hx .hx-legend,
+.hx .hx-report { will-change: transform; opacity: 0; transform: translateY(4px); transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+.hx .hx-legend[data-on],
+.hx .hx-report[data-on] { opacity: 1; transform: none; }
+.hx .hx-legend { display: grid; gap: 6px; margin-top: 10px; color: #b4b4bc; }
+.hx .hx-line { display: flex; gap: 20px; }
+.hx .hx-key { display: inline-flex; align-items: center; gap: 8px; }
+.hx .hx-key .hx-sq { width: 11px; height: 11px; border-radius: 2px; }
+.hx .hx-report { margin-top: 10px; }
+
+/* Phone column: the terminal runs off the right; 20 squares to a row */
+.hx .ss-stage[data-layout='compact'] .hx-win { top: 16px; left: 16px; width: 430px; height: 460px; }
+.hx .ss-stage[data-layout='compact'] .ss-term { font-size: 11px; }
+.hx .ss-stage[data-layout='compact'] .ss-term > * { max-width: 300px; }
+.hx .ss-stage[data-layout='compact'] .hx-grid { grid-template-columns: repeat(20, 10px); gap: 3px; margin: 8px 0 2px; }
+.hx .ss-stage[data-layout='compact'] .hx-sq { width: 10px; height: 10px; }
+.hx .ss-stage[data-layout='compact'] .hx-legend { gap: 4px; }
+.hx .ss-stage[data-layout='compact'] .hx-line { gap: 14px; }
+.hx .ss-stage[data-layout='compact'] .ss-term > * { white-space: normal; }
