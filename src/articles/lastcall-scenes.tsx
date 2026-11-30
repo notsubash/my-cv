@@ -377,7 +377,6 @@ export function BannerDemo() {
       poster={{ step: 'held' }}
       script={bannerScript}
       play="once"
-      theme="dark"
       className="lc bn"
     >
       {(s, _rect, layout) => (

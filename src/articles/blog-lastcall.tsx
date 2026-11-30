@@ -253,7 +253,10 @@ export default function BlogLastcall() {
               </SceneFigure>
             <p>
               It's also why I kept AI out of the decision. With fixed rules, the explanation is the rule that fired.
-              With a model, I'd be guessing at why it decided.
+              With a model, I'd be guessing at why it decided. Lastcall's{' '}
+              <A href={`${APP}/ai-transparency`}>AI transparency page</A> covers the rest: no model decides anything,
+              your posts and links never go to an AI service, and the code was written with AI coding tools, then
+              reviewed and tested.
             </p>
           </section>
 
