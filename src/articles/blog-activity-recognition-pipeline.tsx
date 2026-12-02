@@ -145,11 +145,7 @@ export default function BlogActivityRecognitionPipeline() {
           <a href="https://github.com/notsubash/Activity-Recognition/releases/tag/v1.0.0" className="text-primary hover:underline">
             v1.0.0
           </a>
-          . Frozen tables live in the{' '}
-          <Link to="/projects/activity-recognition" className="text-primary hover:underline">
-            case study
-          </Link>
-          .
+          . The frozen tables are below.
         </div>
 
         <hr className="border-border mb-10" />
@@ -523,12 +519,7 @@ make test                     # fixtures only`}
               CI. Full training is local and overnight. The product surface is a CPU FastAPI that scores
               one 5 s, 20 Hz window (T=100, C=6). Default bundle is watch statistical XGBoost, trees
               exported with <K>onnxmltools</K> to ONNX (Open Neural Network Exchange). Statistical
-              features still run in Python. joblib is a fallback for stubs. The serving contract and
-              the 422 cases are in the{' '}
-              <Link to="/projects/activity-recognition" className="text-primary hover:underline">
-                case study
-              </Link>
-              . The same watch bundle is on Hugging Face as{' '}
+              features still run in Python. joblib is a fallback for stubs. Wrong T, C, device, or Hz returns 422, and bodies over 1 MiB return 413. The same watch bundle is on Hugging Face as{' '}
               <a
                 href="https://huggingface.co/axlesubash/wisdm-watch-stat-xgb"
                 className="text-primary hover:underline"

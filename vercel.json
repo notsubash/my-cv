@@ -26,6 +26,8 @@
     }
   ],
   "redirects": [
+    { "source": "/projects/activity-recognition", "destination": "/blog/activity-recognition-pipeline", "permanent": true },
+    { "source": "/projects/steam-ml", "destination": "/blog/steam-genre-networks", "permanent": true },
     {
       "source": "/:path+/",
       "destination": "https://www.subash-pandey.com/:path+",

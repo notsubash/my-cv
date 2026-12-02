@@ -30,8 +30,6 @@ const loadBlogCloudNativeAiPlatform = () => import('./articles/blog-cloud-native
 const loadBlogLastcall = () => import('./articles/blog-lastcall')
 const loadGavel = () => import('./articles/gavel')
 const loadTheUnderlyingCurve = () => import('./articles/the-underlying-curve')
-const loadActivityRecognition = () => import('./articles/activity-recognition')
-const loadSteamML = () => import('./articles/steam-ml')
 const loadWikipediaVoting = () => import('./articles/wikipedia-voting')
 
 const PrivacyPolicy = lazy(loadPrivacyPolicy)
@@ -52,8 +50,6 @@ const BlogCloudNativeAiPlatform = lazy(loadBlogCloudNativeAiPlatform)
 const BlogLastcall = lazy(loadBlogLastcall)
 const Gavel = lazy(loadGavel)
 const TheUnderlyingCurve = lazy(loadTheUnderlyingCurve)
-const ActivityRecognition = lazy(loadActivityRecognition)
-const SteamML = lazy(loadSteamML)
 const WikipediaVoting = lazy(loadWikipediaVoting)
 // Phase 3 design prototypes (redesign/evidence-first). Not prerendered, noindex.
 const LabHomeA = lazy(() => import('./lab/LabHomeA'))
@@ -82,8 +78,6 @@ const ROUTE_PRELOADERS: Record<string, () => Promise<unknown>> = {
   '/blog/building-lastcall': loadBlogLastcall,
   '/projects/gavel': loadGavel,
   '/projects/the-underlying-curve': loadTheUnderlyingCurve,
-  '/projects/activity-recognition': loadActivityRecognition,
-  '/projects/steam-ml': loadSteamML,
   '/projects/wikipedia-voting': loadWikipediaVoting,
 }
 
@@ -231,8 +225,6 @@ const app = (
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/projects/gavel" element={<Gavel />} />
             <Route path="/projects/the-underlying-curve" element={<TheUnderlyingCurve />} />
-            <Route path="/projects/activity-recognition" element={<ActivityRecognition />} />
-            <Route path="/projects/steam-ml" element={<SteamML />} />
             <Route path="/projects/wikipedia-voting" element={<WikipediaVoting />} />
             <Route path="/lab/a" element={<LabHomeA />} />
             <Route path="/lab/b" element={<LabHomeB />} />
