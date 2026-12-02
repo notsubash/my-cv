@@ -5,14 +5,14 @@ import { seo } from './i18n'
 import { useHomeSeo } from './articles/use-article-seo'
 import posthog from './posthog'
 import { captureOnce } from './analytics'
-import { person } from './home/home-content'
+import { person, posts } from './home/home-content'
 import { ProfileLedger } from './home/ProfileSheet'
 import { ContactCta, CvDownload, SiteLinks } from './site/SiteChrome'
 import { CopyEmail } from './site/CopyEmail'
 import { useLocalTime } from './site/useLocalTime'
 import './home/home.css'
 
-const SECTIONS = ['intro', 'contact'] as const
+const SECTIONS = ['intro', 'writing', 'contact'] as const
 
 /** Fires home_section_viewed once per session per section (same contract as before the redesign). */
 function useSectionViews() {
@@ -73,6 +73,28 @@ function App() {
 
           <ProfileLedger time={time} />
 
+        </section>
+
+        {/* Recent posts: the only path from home straight to a write-up, so crawlers reach them in one hop. */}
+        <section id="writing" className="hm-writing" aria-labelledby="hm-writing-h">
+          <div className="hm-writing-head">
+            <h2 id="hm-writing-h">Writing</h2>
+            <Link to="/blog" className="link">All posts</Link>
+          </div>
+          <ol className="hm-posts">
+            {posts.map((post) => (
+              <li key={post.slug}>
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="hm-post"
+                  onClick={() => posthog.capture('blog_post_clicked', { slug: post.slug, placement: 'home_writing' })}
+                >
+                  <time className="hm-post-date">{post.date}</time>
+                  <span className="hm-post-title">{post.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </section>
 
         {/* The hero already carries the calls to action, so home closes on the quiet links only. */}
