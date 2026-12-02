@@ -219,7 +219,7 @@ export const translations = {
           tech: ['XGBoost', 'Python', 'WISDM', 'FastAPI', 'ONNX','MlFlow'],
           link: 'github.com/notsubash/Activity-Recognition',
           image: '/projects/activity-recognition.webp',
-          caseStudyUrl: '/projects/activity-recognition',
+          caseStudyUrl: '/blog/activity-recognition-pipeline',
           caseStudyLabel: 'Read case study',
           links: [
             { label: 'GitHub', url: 'https://github.com/notsubash/Activity-Recognition', icon: 'github' },
@@ -234,7 +234,7 @@ export const translations = {
           tech: ['NetworkX', 'Python', 'Gephi', 'Data Analysis'],
           link: 'github.com/notsubash/Game-Genre-Network-Analysis',
           image: '/projects/steam-ml.webp',
-          caseStudyUrl: '/projects/steam-ml',
+          caseStudyUrl: '/blog/steam-genre-networks',
           caseStudyLabel: 'Read case study',
           links: [
             { label: 'GitHub', url: 'https://github.com/notsubash/Game-Genre-Network-Analysis', icon: 'github' },

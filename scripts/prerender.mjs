@@ -46,8 +46,6 @@ const ROUTES = [
   '/blog/building-lastcall',
   '/projects/gavel',
   '/projects/the-underlying-curve',
-  '/projects/activity-recognition',
-  '/projects/steam-ml',
   '/projects/wikipedia-voting',
   '/privacy',
 ]

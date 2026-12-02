@@ -300,7 +300,7 @@ export default function BlogSteamGenreNetworks() {
         </header>
 
         <div className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground mb-6">
-          This post is based on a thesis project using a publicly available Kaggle dataset. The full code is on <a href="https://github.com/notsubash/Game-Genre-Network-Analysis" className="text-primary hover:underline">GitHub</a>. For a condensed overview with key metrics and results, see the <Link to="/projects/steam-ml" className="text-primary hover:underline">project case study</Link>.
+          This post is based on a thesis project using a publicly available Kaggle dataset. The full code is on <a href="https://github.com/notsubash/Game-Genre-Network-Analysis" className="text-primary hover:underline">GitHub</a>. The full thesis is on <a href="https://zenodo.org/records/17621070" className="text-primary hover:underline">Zenodo</a>, and there is a <a href="https://www.youtube.com/watch?v=IjWUKT-kXw4" className="text-primary hover:underline">demo video</a>.
         </div>
 
         <hr className="border-border mb-10" />

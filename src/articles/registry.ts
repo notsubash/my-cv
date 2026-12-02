@@ -48,36 +48,6 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('./the-underlying-curve'),
   },
   {
-    id: 'activity-recognition',
-    slugs: { en: 'projects/activity-recognition' },
-    titles: { en: 'Subject-independent HAR on WISDM' },
-    seo: {
-      en: {
-        title: 'WISDM HAR: Subject-Independent Case Study | Subash Pandey',
-        description:
-          'Subject-independent WISDM HAR with GroupKFold XGBoost. Same 5 s phone flatten: 0.8925 leaky macro-F1 vs 0.2924 grouped. Watch statistical model 0.7031. CPU FastAPI for one 5 s window.',
-      },
-    },
-    sectionLabels: { en: {} },
-    type: 'case-study',
-    component: () => import('./activity-recognition'),
-  },
-  {
-    id: 'steam-ml',
-    slugs: { en: 'projects/steam-ml' },
-    titles: { en: 'Machine Learning the Steam Video Games Database' },
-    seo: {
-      en: {
-        title: 'Steam Video Games ML — Case Study | Subash Pandey',
-        description:
-          'Network analysis + machine learning on the Steam Video Game Database. Bipartite genre networks, community detection, and regression to predict average playtime.',
-      },
-    },
-    sectionLabels: { en: {} },
-    type: 'case-study',
-    component: () => import('./steam-ml'),
-  },
-  {
     id: 'wikipedia-voting',
     slugs: { en: 'projects/wikipedia-voting' },
     titles: { en: 'Wikipedia Administrator Voting Network Analysis' },
