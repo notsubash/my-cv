@@ -5,22 +5,11 @@ import posthog from './posthog'
 import { BLOG_ENABLED } from './config'
 import { CvDownload, SiteFooter } from './site/SiteChrome'
 import { recommendation } from './home/home-content'
+import { scopic } from './site/scopic-work'
 import './site/cv.css'
 
 // Source of truth: CV_November_2026 (public/) and src/i18n.ts. Nothing here is new information.
-const ROLES = [
-  {
-    role: 'AI/ML Engineer (remote)', org: 'Scopic Software', period: 'Oct 2024 – now',
-    points: [
-      'Benchmarked a replacement routing classifier against GPT-4o-mini on the team’s golden set: 88% vs 80% handler accuracy, 86% vs 77% intent accuracy, about 6× cheaper, p95 under 0.6 s against 2–3 s.',
-      'Build evaluation pipelines for chatbot and RAG performance; continuous grounding improvements raised response accuracy by 20% while lowering latency and cost.',
-      'Develop and maintain an AI receptionist platform across multiple deployments, including its voice-agent layer, and resolve production issues to keep conversations reliable.',
-      'Maintain and expand the AI service layer of an interviewer platform: question generation, grading logic, prompt engineering and end-to-end GenAI integration.',
-      'R&D on audio feature extraction (pitch, pause, pace) with Parselmouth, Librosa and Praat; scope AI projects into phases with man-hour estimates for internal and client work.',
-      'Full-stack work on a keyword-research SEO SaaS: backend services, schemas and migrations, subscription billing, authentication and AI keyword analysis.',
-    ],
-    stack: 'Python, LangGraph, LangFuse, TypeScript, Node.js, FastAPI, Docker, AWS (Lambda, Fargate, OpenSearch), GCP Cloud Run, Serverless, Redis, MySQL, CI/CD',
-  },
+const ROLES: { role: string; org: string; period: string; points: string[]; stack?: string }[] = [
   {
     role: 'AI/ML Engineer', org: 'Peace Nepal Dot Com', period: 'Jul – Nov 2024',
     points: [
@@ -81,6 +70,33 @@ export default function CvPage() {
         <section aria-labelledby="cv-exp" className="cv-section">
           <div className="site-head"><h2 id="cv-exp">Experience</h2></div>
           <ol className="cv-list">
+            <li className="cv-item">
+              <p className="cv-period">{scopic.period}</p>
+              <div>
+                <h3>{scopic.role}<span className="cv-org">{scopic.org}</span></h3>
+                <ul className="cv-projects" aria-label="Products at Scopic">
+                  {scopic.projects.map((p) => (
+                    <li key={p.name} className="cv-proj">
+                      <p className="cv-proj-head">
+                        {p.url ? (
+                          <a className="link cv-proj-name" href={p.url} data-host={p.host} target="_blank" rel="noopener noreferrer"
+                            onClick={() => posthog.capture('outbound_link_clicked', { destination: 'scopic_project', placement: 'cv', project: p.name })}>
+                            {p.name}<span aria-hidden="true" className="cv-ext">↗</span>
+                          </a>
+                        ) : (
+                          <span className="cv-proj-name">{p.name}</span>
+                        )}
+                        <span className="cv-proj-kind">{p.kind}</span>
+                      </p>
+                      <p className="cv-proj-did">{p.did}</p>
+                      {p.results && <ul className="cv-points cv-proj-results">{p.results.map((r) => <li key={r}>{r}</li>)}</ul>}
+                    </li>
+                  ))}
+                </ul>
+                <ul className="cv-points">{scopic.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                <p className="cv-stack">{scopic.stack}</p>
+              </div>
+            </li>
             {ROLES.map((r) => (
               <li key={r.org} className="cv-item">
                 <p className="cv-period">{r.period}</p>
