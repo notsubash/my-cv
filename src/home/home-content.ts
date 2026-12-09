@@ -136,26 +136,6 @@ export const work: readonly WorkItem[] = [
   },
 ]
 
-export const experience = [
-  {
-    org: 'Scopic Software',
-    role: 'AI/ML Engineer',
-    period: 'Oct 2024 – now',
-    points: [
-      'Benchmarked a replacement routing classifier against GPT-4o-mini: 88% vs 80% handler accuracy, 86% vs 77% intent, about 6× cheaper, p95 under 0.6 s.',
-      'Lead a GenAI sales chatbot on LangGraph and RAG over Qdrant, integrated with Zoho CRM for lead qualification and scoring.',
-      'Built evaluation pipelines for chatbot and RAG releases that raised response accuracy by 20% while lowering latency and cost.',
-      'Develop and maintain a production AI receptionist platform, including its voice-agent layer (speech-to-text, text-to-speech, turn handling).',
-      'Build an AI interviewer platform, assessment engine and interviewer agent.',
-      'Work on SEO Keyword Clustering and Search Intent Analysis for a SaaS product.',
-    ],
-  },
-  { org: 'Peace Nepal Dot Com', role: 'AI/ML Engineer', period: 'Jul – Nov 2024', points: ['RAG and multi-agent chatbots for banking, travel and support; fine-tuned LLMs for 5 use cases.'] },
-  { org: 'Icebrkr AI Solutions', role: 'AI/ML Engineer', period: 'Mar – Jun 2024', points: ['Built and deployed ML models for analysis and automation in the cloud.'] },
-  { org: 'University of Exeter', role: 'MSc Data Science, Merit', period: '2022 – 2023', points: ['Thesis: 27,075 Steam games mapped into 8 genre communities.'] },
-  { org: 'Contentio Lab', role: 'Data Analyst', period: 'Aug 2021 – Apr 2022', points: ['Python pipelines that cut processing time 20%; churn and segmentation analysis.'] },
-] as const
-
 /** The homepage's closing claim, proved by the visual: each shipped project on its own stack. */
 export type RangeRow = { project: string; stack: readonly string[]; href: string; external?: boolean }
 
