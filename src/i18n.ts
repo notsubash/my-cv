@@ -528,16 +528,31 @@ export const translations = {
           name: 'vshulcz/deja-vu',
           description: 'Coding agent memory for Claude Code, Codex, Cursor and 39 more, built from the session history already on your disk. One Go binary.',
           language: 'Go',
-          // GitHub stars as of 2026-10-18; bump occasionally.
-          stars: 1237,
+          // GitHub stars as of 2026-12-20; bump occasionally.
+          stars: 1955,
         },
       ],
       // Newest first. `related` is another PR in the same repo that the title references.
       contributions: [
         {
           repo: 'vshulcz/deja-vu',
+          number: 5699,
+          title: 'refactor: delete index.FrictionHash, which nothing calls',
+        },
+        {
+          repo: 'vshulcz/deja-vu',
+          number: 5698,
+          title: 'test: gitread gets its own test, and gitread, docsdate and testenv get coverage floors',
+        },
+        {
+          repo: 'vshulcz/deja-vu',
           number: 5686,
           title: 'fix: deja how and deja restore print the usage line deja help prints',
+        },
+        {
+          repo: 'vshulcz/deja-vu',
+          number: 5685,
+          title: 'fix(completion): offer friction --settle and --unsettle in every shell',
         },
         {
           repo: 'vshulcz/deja-vu',
