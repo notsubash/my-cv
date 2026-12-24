@@ -23,6 +23,7 @@ const CONTEST = 'https://buffer.com/api/commit'
 const API_REFERENCE = 'https://developers.buffer.com/reference.html'
 const API_AUTH = 'https://developers.buffer.com/guides/authentication.html'
 const APP = 'https://lastcall.subash-pandey.com'
+const REPO = 'https://github.com/notsubash/LastCall'
 const API_LIMITS = 'https://developers.buffer.com/guides/api-limits.html'
 
 function H2({ id, children }: { id: string; children: ReactNode }) {
@@ -159,7 +160,8 @@ export default function BlogLastcall() {
         </figure>
 
         <div className="rounded-lg border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground mb-6">
-          Try it: <A href={APP}>lastcall.subash-pandey.com</A>. I built Lastcall on the Buffer API for{' '}
+          Lastcall is retired, and its code is public: <A href={REPO}>github.com/notsubash/LastCall</A>. Its pages
+          are still up at <A href={APP}>lastcall.subash-pandey.com</A>. I built Lastcall on the Buffer API for{' '}
           <A href={CONTEST}>Buffer Commit</A>, Buffer's build contest, between October 28 and November 13, 2026. The
           app screenshots below use made-up posts from Lastcall's preview build.
         </div>
